@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Sistema Académico UAC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --a4-width: 210mm;
+            --a4-height: 297mm;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f3f4f6; 
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-page {
+            width: var(--a4-width);
+            height: var(--a4-height);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+        }
+
+        @media print {
+            body { padding: 0; background: none; }
+            .a4-page { box-shadow: none; margin: 0; }
+        }
+
+        .main-content {
+            padding: 40px 50px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            @apply text-blue-900 font-bold uppercase tracking-widest text-sm mb-4 flex items-center;
+        }
+
+        .section-title::after {
+            content: '';
+            @apply flex-grow h-px bg-blue-100 ml-4;
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-page">
+        <!-- Encabezado -->
+        <header class="header-gradient text-white p-10 text-center">
+            <p class="text-[10px] font-bold tracking-[0.4em] mb-2 opacity-80">UNIVERSIDAD ANDINA DEL CUSCO</p>
+            <h1 class="text-3xl font-extrabold mb-1 uppercase tracking-tight">Sistema de Archivos Académicos</h1>
+            <p class="text-blue-100 text-sm italic font-light">Modelado de Base de Datos con Power Pivot</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Introducción -->
+            <section class="mb-8">
+                <h2 class="section-title">Introducción</h2>
+                <p class="text-gray-600 text-[12px] leading-relaxed text-justify">
+                    Desarrollo de un modelo de datos para un sistema académico utilizando Power Pivot de Microsoft Excel, permitiendo la organización e integración de información de alumnos, docentes, asignaturas, carga académica y notas. Se busca garantizar coherencia, integridad y eficiencia en el tratamiento de los datos educativos.
+                </p>
+            </section>
+
+            <!-- Arquitectura de Datos -->
+            <section class="mb-8">
+                <h2 class="section-title">Estructura del Modelo</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <h3 class="font-bold text-blue-800 text-[11px] mb-2">TABLAS MAESTRAS (Dimensiones)</h3>
+                        <ul class="text-[10px] space-y-1 text-gray-700 font-mono">
+                            <li>• Alumnos (IdAlumno, Nombre, Carrera)</li>
+                            <li>• Docentes (IdDocente, Especialidad)</li>
+                            <li>• Asignaturas (IdAsignatura, Nombre)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <h3 class="font-bold text-indigo-800 text-[11px] mb-2">TABLAS DE HECHOS / CARGA</h3>
+                        <ul class="text-[10px] space-y-1 text-gray-700 font-mono">
+                            <li>• Carga Académica (IdCarga, Semestre)</li>
+                            <li>• Notas (IdNota, IdCarga, Valor)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusiones (Destacadas) -->
+            <section class="mb-6">
+                <h2 class="section-title text-emerald-800">Conclusiones del Proyecto</h2>
+                <div class="space-y-3">
+                    <div class="flex items-start bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-500 shadow-sm">
+                        <div class="text-emerald-600 mr-3 mt-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        </div>
+                        <p class="text-[11px] text-gray-700 leading-snug">
+                            Power Pivot permitió organizar de manera estructurada la información de alumnos, docentes y notas, facilitando un análisis profundo y una mejor comprensión del sistema académico.
+                        </p>
+                    </div>
+                    <div class="flex items-start bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-500 shadow-sm">
+                        <div class="text-emerald-600 mr-3 mt-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        </div>
+                        <p class="text-[11px] text-gray-700 leading-snug">
+                            La herramienta demostró ser altamente eficiente para la gestión de grandes volúmenes de datos académicos, optimizando el tiempo de procesamiento y la integridad referencial.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sugerencias -->
+            <section class="mb-8">
+                <h2 class="section-title text-amber-700">Sugerencias y Futuro</h2>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-amber-50 p-4 rounded-lg border-dashed border border-amber-300">
+                        <p class="text-[11px] text-gray-700 italic leading-snug">
+                            <strong>1. Profundización:</strong> Continuar incorporando nuevas tablas y métricas DAX para permitir un análisis más detallado de los periodos académicos durante el curso.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-lg border-dashed border border-amber-300">
+                        <p class="text-[11px] text-gray-700 italic leading-snug">
+                            <strong>2. Visualización:</strong> Ampliar el modelo integrando herramientas complementarias como Tablas Dinámicas y Gráficos Interactivos para una visualización ejecutiva de resultados.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Firmas / Footer -->
+            <footer class="mt-auto pt-8 border-t border-gray-100 grid grid-cols-2 gap-8 items-end">
+                <div>
+                    <p class="text-[10px] font-bold text-blue-900 uppercase mb-2">Grupo: Fuerzas Ginyu Quispe II</p>
+                    <div class="text-[9px] text-gray-500 space-y-1">
+                        <p>Araoz Tapia, Sebastian Joaquin</p>
+                        <p>León Tarco, Rogger Willian</p>
+                        <p>Quispe Callañaupa, Yefry Ciaran</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-[9px] text-gray-400">Modelado de Base de Datos</p>
+                    <p class="text-[10px] font-bold text-gray-700">Docente: Hugo Espetia Huamanga</p>
+                    <p class="text-[10px] text-blue-600 font-semibold mt-1">Cusco, 2026</p>
+                </div>
+            </footer>
+        </div>
+        
+        <!-- Franja decorativa inferior -->
+        <div class="h-2 header-gradient"></div>
+    </div>
+</body>
+</html>
